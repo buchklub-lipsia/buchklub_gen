@@ -105,6 +105,9 @@ fn main() -> Result<(), String> {
     handlebars
         .register_template_file("misc", "content/misc.html")
         .map_err(template_err_to_string)?;
+    handlebars
+        .register_template_file("javascript", "content/javascript.html")
+        .map_err(template_err_to_string)?;
 
     let dst_dir = PathBuf::from("static");
     if dst_dir.exists() && !dst_dir.is_dir() {
@@ -112,16 +115,19 @@ fn main() -> Result<(), String> {
     } else if !dst_dir.exists() {
         std::fs::create_dir(&dst_dir).map_err(|e| e.to_string())?;
     }
-    // create index.html
     render_file(&dst_dir, &handlebars, &root, "index", "index.html");
-    // create books.html
     render_file(&dst_dir, &handlebars, &root, "books", "books.html");
-    // create members.html
     render_file(&dst_dir, &handlebars, &root, "members", "members.html");
-    // create statute.html
     render_file(&dst_dir, &handlebars, &root, "statute", "statute.html");
     render_file(&dst_dir, &handlebars, &root, "contact", "contact.html");
     render_file(&dst_dir, &handlebars, &root, "misc", "misc.html");
+    render_file(
+        &dst_dir,
+        &handlebars,
+        &root,
+        "javascript",
+        "javascript.html",
+    );
     // copy global.css
     std::fs::copy(content_dir.join("global.css"), dst_dir.join("global.css"))
         .expect("copying global.css");
